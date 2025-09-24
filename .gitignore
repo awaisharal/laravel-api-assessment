@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Testing environment file with sensitive data
+.env.testing
+test.sh

@@ -113,6 +113,26 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+        'testing' => [
+            'driver' => 'mysql',
+            'url' => env('DB_URL_TESTING'),
+            'host' => env('DB_HOST_TESTING', env('DB_HOST', '127.0.0.1')),
+            'port' => env('DB_PORT_TESTING', env('DB_PORT', '3306')),
+            'database' => env('DB_DATABASE_TESTING', 'assessment_testing'),
+            'username' => env('DB_USERNAME_TESTING', env('DB_USERNAME', 'root')),
+            'password' => env('DB_PASSWORD_TESTING', env('DB_PASSWORD', '')),
+            'unix_socket' => env('DB_SOCKET_TESTING', ''),
+            'charset' => env('DB_CHARSET_TESTING', 'utf8mb4'),
+            'collation' => env('DB_COLLATION_TESTING', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA_TESTING'),
+            ]) : [],
+        ],
+
     ],
 
     /*
